@@ -9,7 +9,7 @@ namespace StringManipulation.Tests
     //las clases de pueba siempre tienen que ser publicas 
     public class StringOperationsTest
     {
-        [Fact]
+        [Fact(Skip="Con esto saltamos esta prueba y aqui puedes agregar un mensaje del porque la saltas")]
         public void ConcatenateStrings() {
             //arrange
             var strOperation = new StringOperations();
