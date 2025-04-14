@@ -60,5 +60,72 @@ namespace StringManipulation.Tests
             //assert
             Assert.Equal( "anitalavalatina",result);
         }
+
+        [Fact]
+        public void QuantintyInWords()
+        {
+            //arrange
+            var strOperation = new StringOperations();
+            //act
+            var result = strOperation.QuantintyInWords("cat",10);
+
+            //assert
+            //StartWith => empiece con la palabra 
+            //Ten ya que este metodo te regresa "diez cats"
+            Assert.StartsWith("diez", result);
+            //que contenga esa parte en el result
+            Assert.Contains("cat", result);
+        }
+
+        [Fact]
+        public void GetStringLength_Exception()
+        {
+            //arrange
+            var strOperation = new StringOperations();
+            //act
+            //no utiliza act ya que estamos probando que entre al error 
+            //assert
+            Assert.ThrowsAny<ArgumentNullException>(()=>strOperation.GetStringLength(null));
+
+        }
+
+        [Fact]
+        public void GetStringLength()
+        {
+            //arrange
+            var strOperation = new StringOperations();
+            //act
+            var mockString = "hola";
+            var result = strOperation.GetStringLength(mockString);
+            //assert
+            Assert.Equal(4,mockString.Length);
+
+        }
+
+        [Fact]
+        public void TruncateString_Exception()
+        {
+            //arrange
+            var strOperation = new StringOperations();
+            //act
+            var mockString = "soy un string";
+            //assert
+            //estamos probando que entre al error 
+            Assert.ThrowsAny<ArgumentOutOfRangeException>(() => strOperation.TruncateString(mockString, 0));
+            
+        }
+
+        [Fact]
+        public void TruncateString()
+        {
+            //arrange
+            var strOperation = new StringOperations();
+            //act
+            //no utiliza act ya que estamos probando que entre al error 
+            var mockString = "soy un string";
+            var result = strOperation.TruncateString(mockString, 6);
+            //assert
+            Assert.Equal("soy un", result);
+        }
     }
 }
