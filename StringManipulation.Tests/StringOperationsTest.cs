@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Logging;
+using Moq;
 
 namespace StringManipulation.Tests
 {
@@ -152,7 +154,45 @@ namespace StringManipulation.Tests
             Assert.Equal(expected, result);
 
         }
+        //con datos Mock
+        [Fact]
+        public void CountOccurrences() 
+        {
+            //arrange
+            //como en este metodo no afecta  la depencia en si a la logica solo la simulamos y la mandamos 
+            var mockLogger = new Mock<ILogger<StringOperations>>(); //simula la dependecia 
+            var strOperation = new StringOperations(mockLogger.Object);//mandamos la depencecia simulada al constructor 
+            //act
+            var result = strOperation.CountOccurrences("holaaaaaaaa",'a');
+
+            //assert
+            Assert.Equal(8, result);
+        }
+
+        [Fact]    
+        public void ReadFile()
+        {
+            //arrange
+            var mockFileReaderConector = new Mock<IFileReaderConector>(); //simula la dependecia 
+            var strOperation = new StringOperations();
+            //como este metodo si returna algo , lo simulamos 
+            //ReadString => simula que archivo vamos a querer que reciba 
+            //Returns => simula que hay en dicho archivo 
+            
+            //NOTA: para que nos reciba cualquier parametro podemos modificar esta parte del codigo asi
+            //p=> p.ReadString(It.IsAny<string>())....
+            mockFileReaderConector.Setup(p => p.ReadString("file.txt")).Returns("Reading File"); 
+            //act
+            var result = strOperation.ReadFile(mockFileReaderConector.Object, "file.txt");
+            //assert
+            Assert.Equal("Reading File", result);
+
+        }
+    
+    
+    
     }
+
 
 
 }
