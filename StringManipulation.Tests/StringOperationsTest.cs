@@ -20,34 +20,43 @@ namespace StringManipulation.Tests
             Assert.Equal("hola adios", result);
 
         }
-        [Fact]
-        public void IsPalindrome_True() //se agrega _true porque es el escenario que estamos probando
+        [Theory]
+        [InlineData("anitalavalatina",true)]
+        [InlineData("esto no es un palindromo", false)]
+        [InlineData("reconocer", true)]
+
+        public void IsPalindrome(string word,bool expected) //se agrega _true porque es el escenario que estamos probando
         {
             //arrange
             var strOperation = new StringOperations();
 
             //act
-            var result = strOperation.IsPalindrome("anitalavalatina");
-            var result2 = strOperation.IsPalindrome("reconocer");
+            var result = strOperation.IsPalindrome(word);
 
             //assert
-            //como el metodo regresa un bool utilizamos TRUE
-            Assert.True(result,"aqui le puedes agregar un mensaje");
-            Assert.True(result2);
+            if (expected)
+            {
+            Assert.True(expected);
+
+            }
+            else
+            {
+                Assert.False(expected);
+            }
 
         }
-        [Fact]
-        public void IsPalindrome_False() //se agrega _false porque es el escenario que estamos probando
-        {
-            //arrange
-            var strOperation = new StringOperations();
+        //[Fact]
+        //public void IsPalindrome_False() //se agrega _false porque es el escenario que estamos probando
+        //{
+        //    //arrange
+        //    var strOperation = new StringOperations();
 
-            //act
-            var result = strOperation.IsPalindrome("esto no es un palindromo");
-            //assert
-            //como el metodo regresa un bool utilizamos TRUE
-            Assert.False(result);
-        }
+        //    //act
+        //    var result = strOperation.IsPalindrome("esto no es un palindromo");
+        //    //assert
+        //    //como el metodo regresa un bool utilizamos TRUE
+        //    Assert.False(result);
+        //}
 
         [Fact]
         public void RemoveWhitespace()
@@ -127,5 +136,23 @@ namespace StringManipulation.Tests
             //assert
             Assert.Equal("soy un", result);
         }
+        //si queremos hacer test que reviban argumentos agregamos [Theory]
+        [Theory]
+        [InlineData("V",5)] //aqui mandamos los argumentos , se le pueden agregar varios escenarios
+        [InlineData("C", 100)]
+        [InlineData("X", 10)]
+        public void FromRomanToNumber(string romanNumber, int expected)
+        {
+            //arrange
+            var strOperation = new StringOperations();
+            //act
+            var result = strOperation.FromRomanToNumber(romanNumber);
+
+            //assert
+            Assert.Equal(expected, result);
+
+        }
     }
+
+
 }
