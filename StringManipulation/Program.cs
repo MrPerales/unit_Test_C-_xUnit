@@ -1,7 +1,9 @@
 ﻿
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.Logging;
 using StringManipulation;
 
+[ExcludeFromCodeCoverage] //excluimos esta clase en el test de coverage
 internal class Program
 {
     private static void Main(string[] args)
